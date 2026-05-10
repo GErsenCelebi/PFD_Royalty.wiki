@@ -44,6 +44,8 @@ Use the sidebar to explore the technical documentation, including:
 
 ## User Manual
 
+![Match Polls Admin Dashboard](images/admin_header.png)
+
 This manual provides a comprehensive functional guide to the PFD Royalty platform, detailing how processes are configured in the Backend (Admin Portal) and how they are experienced by supporters on the Frontend (Landing Site).
 
 The workflows described here perfectly blend our architectural domain model (Controllers, DB schema) with our Agile User Stories.
@@ -113,4 +115,5 @@ The Election module (managed by `ElectionsController` and `ElectionCandidatesCon
 1.  Fans attend the event and scan their QR code on the Landing site.
 2.  The backend evaluates the `PointRule` and generates an immutable `PointsLedgerEntry`.
 3.  The Fan logs in and checks their **Points Ledger** to see a complete, auditable history of how they earned their points, moving them up the Global Leaderboard.
+
 
