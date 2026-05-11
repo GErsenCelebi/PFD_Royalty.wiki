@@ -1,4 +1,4 @@
-﻿# Welcome to the PFD Royalty & Campaigns Wiki
+# Welcome to the PFD Royalty & Campaigns Wiki
 
 ## 🎯 The Business Case
 
@@ -56,7 +56,7 @@ The workflows described here perfectly blend our architectural domain model (Con
 
 ### Backend (Admin Experience)
 
-``mermaid
+```mermaid
 graph TD
     A[1.1 Admin: Import League Data] --> B[1.2 Admin: Import Fixture]
     B --> C[1.3 Admin: Create Poll]
@@ -68,7 +68,7 @@ graph TD
     H --> I[3.1 Admin: Close Poll & Award Points]
     style A fill:#ffcc00,stroke:#333,stroke-width:2px
     style E fill:#003366,stroke:#333,stroke-width:2px,color:#fff
-``
+```
 
 
 To activate a "Match Outcome" or "Man of the Match" poll, the Admin must first ensure the foundational Reference Data is prepared. Because all points must be tied to auditable events, polls cannot exist in a vacuum.
@@ -98,7 +98,7 @@ The Election module (managed by `ElectionsController` and `ElectionCandidatesCon
 
 ### Backend (Admin Experience)
 
-``mermaid
+```mermaid
 graph TD
     A[1.1 Admin: Create Election Campaign] --> B[1.2 Admin: Set Nomination and Voting Windows]
     B --> C[1.3 Admin: Add Candidates]
@@ -115,7 +115,7 @@ graph TD
     style A fill:#ffcc00,stroke:#333,stroke-width:2px
     style D fill:#003366,stroke:#333,stroke-width:2px,color:#fff
     style J fill:#ffcc00,stroke:#333,stroke-width:2px
-``
+```
 
 
 **Prerequisites & Setup:**
@@ -143,7 +143,7 @@ graph TD
 
 ### Backend (Admin Experience)
 
-``mermaid
+```mermaid
 graph TD
     A[1.1 Admin: Define Activity Type] --> B[1.2 Admin: Create Activity Session]
     B --> C[1.3 Admin: Configure Point Rules]
@@ -154,7 +154,7 @@ graph TD
     G --> H[4.1 Fan: View Updated Leaderboard]
     style A fill:#ffcc00,stroke:#333,stroke-width:2px
     style D fill:#003366,stroke:#333,stroke-width:2px,color:#fff
-``
+```
 
 
 **Prerequisites & Setup:**
