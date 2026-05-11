@@ -55,6 +55,22 @@ The workflows described here perfectly blend our architectural domain model (Con
 ## 1. Polls (Match & Event Polls)
 
 ### Backend (Admin Experience)
+
+``mermaid
+graph TD
+    A[1.1 Admin: Import League Data] --> B[1.2 Admin: Import Fixture]
+    B --> C[1.3 Admin: Create Poll]
+    C --> D[1.4 Admin: Add Poll Options]
+    D --> E[2.1 Fan: Login to Landing Page]
+    E --> F[2.2 Fan: Navigate to Polls]
+    F --> G[2.3 Fan: Submit Vote]
+    G --> H[2.4 Fan: Share on Social Media]
+    H --> I[3.1 Admin: Close Poll & Award Points]
+    style A fill:#ffcc00,stroke:#333,stroke-width:2px
+    style E fill:#003366,stroke:#333,stroke-width:2px,color:#fff
+``
+
+
 To activate a "Match Outcome" or "Man of the Match" poll, the Admin must first ensure the foundational Reference Data is prepared. Because all points must be tied to auditable events, polls cannot exist in a vacuum.
 
 **Prerequisites & Setup:**
@@ -81,6 +97,27 @@ Fans log into the Landing site. If the Fixture kickoff time has not yet passed (
 The Election module (managed by `ElectionsController` and `ElectionCandidatesController`) is a specialized Campaign type with strict governance rules. It does not award loyalty points by default; it strictly manages secure voting.
 
 ### Backend (Admin Experience)
+
+``mermaid
+graph TD
+    A[1.1 Admin: Create Election Campaign] --> B[1.2 Admin: Set Nomination and Voting Windows]
+    B --> C[1.3 Admin: Add Candidates]
+    C --> D[2.1 Member: Login to Landing Page]
+    D --> E[2.2 Member: Navigate to Elections]
+    E --> F{2.3 Member votes online?}
+    F -- Yes --> G[3.1 Member: Cast Secure Online Vote]
+    G --> H[System: API Blocks Double Voting]
+    F -- No --> I[4.1 Member: Arrive at On-Site Polling Station]
+    I --> J[4.2 Admin: Check Eligible Voter Report]
+    J --> K[4.3 Admin: Mark Member as Voted On-Site]
+    K --> H
+    H --> L[5.1 Admin: Certify Election Results]
+    style A fill:#ffcc00,stroke:#333,stroke-width:2px
+    style D fill:#003366,stroke:#333,stroke-width:2px,color:#fff
+    style J fill:#ffcc00,stroke:#333,stroke-width:2px
+``
+
+
 **Prerequisites & Setup:**
 1.  **Campaign Creation (UI-US-015A):** The Admin navigates to Campaigns and creates a new Campaign with `CampaignType = Election`. They define the specific office title, the nomination window, and the strict voting window timeframe.
 2.  **Candidate Nomination (UI-US-015B):** The Admin navigates to **Election Candidates** and links existing eligible members as official candidates for the ballot.
@@ -105,6 +142,21 @@ The Election module (managed by `ElectionsController` and `ElectionCandidatesCon
 ## 3. General Fan Activities & Loyalty Points
 
 ### Backend (Admin Experience)
+
+``mermaid
+graph TD
+    A[1.1 Admin: Define Activity Type] --> B[1.2 Admin: Create Activity Session]
+    B --> C[1.3 Admin: Configure Point Rules]
+    C --> D[2.1 Fan: Attend Event or Picnic]
+    D --> E[2.2 Staff: Scan Fan QR Code]
+    E --> F[3.1 System: Evaluate Point Rules]
+    F --> G[3.2 System: Update Points Ledger]
+    G --> H[4.1 Fan: View Updated Leaderboard]
+    style A fill:#ffcc00,stroke:#333,stroke-width:2px
+    style D fill:#003366,stroke:#333,stroke-width:2px,color:#fff
+``
+
+
 **Prerequisites & Setup:**
 1.  **Activity Definition (UC-00A):** Admins define generic non-match events like "Fan Meeting", "Donation Drive", or "Picnic" using the `ActivitiesController`.
 2.  **Session Setup:** They create an `ActivitySession` with a date and `Venue`.
@@ -115,5 +167,6 @@ The Election module (managed by `ElectionsController` and `ElectionCandidatesCon
 1.  Fans attend the event and scan their QR code on the Landing site.
 2.  The backend evaluates the `PointRule` and generates an immutable `PointsLedgerEntry`.
 3.  The Fan logs in and checks their **Points Ledger** to see a complete, auditable history of how they earned their points, moving them up the Global Leaderboard.
+
 
 
