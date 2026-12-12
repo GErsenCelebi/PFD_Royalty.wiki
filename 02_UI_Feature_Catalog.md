@@ -1,79 +1,64 @@
-﻿# UI Feature Catalog (PFD_RoyaltyandCampaigns)
+# UI Feature Catalog (PFD_RoyaltyandCampaigns — v2.0)
 
 ## UI-F01 Public Fan Identity and Profile
-- Fan sign-in or identity lookup entry points.
-- Profile view with membership status, card/QR identity, and points balance.
+- Multi-identifier supporter sign-in (`Username`, `Email`, or `MEM-` Membership Number).
+- Mandatory password reset (`MustChangePassword`) modal enforced prior to portal voting access.
+- Single active session handling and profile view with membership tier/status and Loyalty Points balance.
 
 ## UI-F02 Public Leaderboard and Ranking Experience
-- Campaign leaderboard pages.
-- Fan ranking cards, filters, and period selection.
+- Global and campaign leaderboard pages (`/leaderboards`).
+- Supporter ranking cards and season/campaign filtering.
 
-## UI-F03 Poll Participation Experience
-- Match prediction and poll response UI.
-- Poll state display: open, closing soon, closed, result ready.
+## UI-F03 Match Centre & Poll Participation Experience
+- Match Centre (`/match-centre`) displaying upcoming and completed fixtures across leagues and seasons.
+- Match prediction and poll response UI (`/polls`) with kickoff lock (`UtcNow < KickoffUtc`) and post-match scored states.
 
-## UI-F03A Election Voting Experience
-- Election ballot UI for active members during the voting window.
-- Candidate profile cards, eligibility messaging, vote confirmation, and final result view.
+## UI-F03A Election Voting & Self-Audit Verification Experience
+- Supporter Election portal (`/election`, `/election/candidates`, `/election/vote`, `/election/results`) gated to active, eligible members.
+- Candidate showcase cards (photo, tagline, introduction, social links), 1-click **"Insert My Assigned Ballot"** (`ELEC-XXXX-XXXX`), interim result blackout during active voting, and final certified tally view.
+- Public & Private Ballot Verification screen (`/election/verify`) allowing voters to confirm participation inclusion (`verify-receipt`) and sealed vault integrity (`ballot-vote`) without exposing identity.
 
 ## UI-F04 Social Sharing Experience
-- Share points rank, poll prediction, or campaign participation.
-- Generate share preview cards or links.
+- Generated share artifacts for poll predictions, campaign participation, and leaderboard rankings.
 
-## UI-F05 Fan Activity History
-- Display purchases, attendance, referrals, and earned points history.
-- Show rule-based event explanations for transparency.
+## UI-F05 Community Chapter Taxonomy & Activity History
+- Chapter Taxonomy page (`/taxonomy`) presenting club governance and community structure.
+- Activity, attendance, purchase, referral, and `MemberPoints` audit history.
 
-## ADMIN-F01 Admin Authentication
-- Login form.
-- Protected routing.
-- Session bootstrap and logout.
+## ADMIN-F01 Admin Authentication & Observer Isolation
+- Admin login console (`/admin`) with PBKDF2-SHA256 verification and Single Active Session enforcement.
+- Dedicated **Independent Observer Authentication Modal** inside `Observer Zero-Check` connecting to `/api/auth/observer-login`.
 
-## ADMIN-F02 Admin Core Layout
-- Shared app shell, menus, dashboard widgets, and breadcrumbs.
-- Resource-driven navigation aligned to the royalty domain.
+## ADMIN-F02 Admin Core Layout (React-Admin 5 + MUI 9)
+- Unified admin shell grouped into five sections: **Engagement**, **Elections**, **Reference Data**, **Operations**, and **Administration**.
 
-## ADMIN-F03 Fan and Membership Management
-- List/create/edit fan records.
-- Membership review, import results, and activation state visibility.
+## ADMIN-F03 Fan, Membership & User Management
+- Manage `Members` (`Fans`), statutory `Memberships` (`Active`, `Tier`, `ValidUntil`, `IsEligibleToVote`), and RBAC `Admin Users` (`SuperAdmin`, `DeskWorker`, `ElectionObserver`).
 
 ## ADMIN-F04 Import Operations
-- Fan profile import screens.
-- Membership payment import screens.
-- Import batch history, row-level validation, and retry workflow.
+- CSV/Excel imports for member rosters, membership payments, and sports schedules (`Süper Lig`, `UEFA Champions League 2026/27`) with `ImportBatch` validation summaries.
 
-## ADMIN-F05 Fan House and Access Operations
-- Fan house setup.
-- Card/QR scan validation consoles.
-- Access event logs and exception review.
+## ADMIN-F05 Reference Data & Access Operations
+- Complete hierarchy for `Sports`, `Leagues`, `Seasons`, `Teams`, `Venues`, `Fixtures`, and `Fixture Participants`.
+- QR/Card/Turnstile attendance scanning and `Attendance Events` logs (`Turnstile`, `Admin`).
 
-## ADMIN-F06 Purchases and Event Capture
-- Purchase entry or reconciliation screens.
-- Attendance event registration.
-- Referral registration and approval.
+## ADMIN-F06 Activities & Events Management
+- Non-match community `Activities` (`Picnic`, `Meeting`, `Competition`, `Seminar`) and scheduled `Activity Sessions`.
 
 ## ADMIN-F07 Points and Rules Management
-- Point event type configuration.
-- Point rule definition, activation, and audit visibility.
-- Points ledger review and manual adjustment workflow.
+- Declarative `Campaign Rules` (`Attendance`, `Purchase`, `Poll`, `Referral`), immutable `Royalty Points` (`MemberPoints`) audit ledger, and read-only `Points Ledger` (`Leaderboards`).
 
-## ADMIN-F08 Poll Management
-- Poll creation, scheduling, option setup, and closure actions.
-- Poll result and participation monitoring.
+## ADMIN-F08 Poll & Campaign Management
+- `Match Polls` creation, fixture linking, option setup, and automatic post-match scoring via `PollScoringService`.
+- `Campaigns` management covering both engagement campaigns and `Election` campaigns with live-voting mutability lock enforcement.
 
-## ADMIN-F09 Campaign Management
-- Campaign creation with date window, qualifying activities, scoring weights, and status.
-- Campaign participant review and score investigation.
-- Election campaign setup with office, nomination window, voting window, and result certification actions.
-
-## ADMIN-F09A Election Candidate Management
-- Candidate nomination from existing club members or fan records.
-- Candidate approval, withdrawal, ordering, and result monitoring.
-
-## ADMIN-F10 Leaderboard and Sharing Operations
-- Leaderboard preview and snapshot generation.
-- Share template administration.
+## ADMIN-F09 Election Governance, Hybrid Operations & Monitoring Suite
+- **Election Candidates:** Nomination, approval/withdrawal, ballot `SortOrder`, and media/social metadata.
+- **Observer Zero-Check (`ElectionZeroCheck.tsx`):** Pre-election `Form-01` zero-count audit (`ballotCount = 0`, `participationCount = 0`) and immutable multi-party cryptographic signature capture.
+- **On-Site Votes & Check-In (`EligibleVoterListStable.tsx`):** Real-time filtered eligible voter roll (`Güncel Seçmen Listesi`) for in-person physical check-in and double-vote locking.
+- **Live Turnout Monitor (`ElectionTurnoutMonitor.tsx`):** Real-time dashboard showing `Toplam Katılım`, `Online Kanal`, `Sandık / Fiziki Masa`, and Golden Equation status (`DENGELİ / BALANCED`).
+- **Election Votes (`ElectionVoteListStable.tsx`):** Sealed vault ballot monitor with voter identity redacted (`FanId = NULL`, `MembershipId = NULL`).
+- **Election Vote Audit Logs (`ElectionVoteAuditMonitor.tsx`):** Real-time inspection and mathematical verification of HMAC-SHA256 vote audit records.
 
 ## UI-F06 Localization Framework
-- EN/TR runtime switching.
-- Admin and public text managed with shared translation strategy.
+- Instant `EN` / `TR` bilingual switching across the Supporter Portal (`PFDRoyalty.Landing`) and localized election audit terminology in `/admin`.
